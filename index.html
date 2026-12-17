@@ -19,7 +19,6 @@
 <meta property="og:title" content="고양이 관상 🐱">
 <meta property="og:description" content="사진 한 장으로 알아보는 고양이 기질 분석">
 
-<script src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.2/kakao.min.js" integrity="sha384-TiCUE00h649CAMonG018J2ujOgDKW/kVWlChEuu4jK2vxfAAD0eZxzCKakxg55G4" crossorigin="anonymous"></script>
 
 <script>
 // ── Service Worker 인라인 등록 ──
@@ -235,8 +234,7 @@ canvas#cv{display:none}
   <div class="sdot" id="d2">2</div><div class="sline" id="l2"></div>
   <div class="sdot" id="d3">3</div><div class="sline" id="l3"></div>
   <div class="sdot" id="d4">4</div><div class="sline" id="l4"></div>
-  <div class="sdot" id="d5">5</div><div class="sline" id="l5"></div>
-  <div class="sdot" id="d6">6</div>
+  <div class="sdot" id="d5">5</div>
 </div>
 
 <!-- ══ STEP 1: 업로드 ══ -->
@@ -340,20 +338,13 @@ canvas#cv{display:none}
     <div id="cMyType"></div>
   </div>
   <div id="cContainer"></div>
-  <button class="btn btn-gold" onclick="goTo(6)">추천 아이템 보기 →</button>
-  <div class="reset-wrap"><span class="reset-link" onclick="resetApp()">처음부터 다시하기</span></div>
-</section>
-
-<!-- ══ STEP 6: 상품 ══ -->
-<section class="screen" id="s6">
-  <div class="card">
-    <div class="ctitle"><span class="tag">STEP 6</span> 추천 아이템</div>
-    <p class="sub" id="pSub">성향에 맞는 아이템을 추천해 드립니다.</p>
-    <p id="pPartners" style="display:none;font-size:0.72rem;color:var(--text3);line-height:1.6;padding:8px 12px;background:rgba(255,255,255,0.03);border-radius:8px;border:1px solid rgba(255,255,255,0.06)">이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+  <div class="card" style="text-align:center">
+    <p style="font-size:2.6rem">🐟🧶🐾</p>
+    <!-- 판매 시: 아래 href의 쿠팡 링크 한 곳만 바꾸세요 -->
+    <a class="cbtn" href="https://link.coupang.com/a/jx3Yg2jrwq" target="_blank" rel="noopener sponsored">🛒 장난감</a>
+    <p style="margin-top:14px;font-size:.72rem;color:var(--text3);line-height:1.6">이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
   </div>
-  <div id="pContainer"></div>
-  <button class="btn btn-share" onclick="shareResult()">💛 결과 카카오톡 공유하기</button>
-  <button class="btn btn-ghost" onclick="resetApp()">🔄 처음부터 다시하기</button>
+  <div class="reset-wrap"><span class="reset-link" onclick="resetApp()">처음부터 다시하기</span></div>
 </section>
 
 </div><!-- /app-wrap -->
@@ -439,62 +430,6 @@ const TYPE_RULES = [
   {type:'유연형',c:a=>a.Q4==='C'&&a.Q2==='B'},
   {type:'관찰형',c:a=>a.Q2==='B'&&a.Q1==='C'},
 ];
-// ════════════════════════════════════════════════════════
-// ★ 쿠팡 링크 30개 ★
-// url 변경 시 해당 줄 링크만 교체하세요.
-// ════════════════════════════════════════════════════════
-const PRODUCTS = {
-  개척형:[
-    { cat:'장난감',  name:'터널형 장난감',          e:'🛷', url:'https://link.coupang.com/a/d77hxz' },   // 01
-    { cat:'간식',    name:'동결건조 닭가슴살',    e:'🍗', url:'https://link.coupang.com/a/d77sXF' },   // 02
-    { cat:'건강용품',name:'관절 영양제',           e:'💊', url:'https://link.coupang.com/a/d77JD2' },   // 03
-  ],
-  적응형:[
-    { cat:'장난감',  name:'봉제 인형 장난감',     e:'🧸', url:'https://link.coupang.com/a/d7757t' },   // 04
-    { cat:'간식',    name:'연어 스틱 간식',        e:'🐟', url:'https://link.coupang.com/a/d78cJ9' },   // 05
-    { cat:'건강용품',name:'면역력 영양제',           e:'🌿', url:'https://link.coupang.com/a/d78icb' },   // 06
-  ],
-  활력형:[
-    { cat:'장난감',  name:'깃털 장난감',           e:'🪶', url:'https://link.coupang.com/a/d8bYtO' },   // 07
-    { cat:'간식',    name:'칠면조 육포',            e:'🦃', url:'https://link.coupang.com/a/d78qYh' },   // 08
-    { cat:'건강용품',name:'관절 영양제',            e:'💊', url:'https://link.coupang.com/a/d78xYX' },   // 09
-  ],
-  교감형:[
-    { cat:'장난감',  name:'봉제 인형 장난감',     e:'🧸', url:'https://link.coupang.com/a/d7757t' },   // 10
-    { cat:'간식',    name:'연어 스틱 간식',        e:'🐟', url:'https://link.coupang.com/a/d78cJ9' },   // 11
-    { cat:'건강용품',name:'피부 영양제',           e:'✨', url:'https://link.coupang.com/a/d78SVk' },   // 12
-  ],
-  집착형:[
-    { cat:'장난감',  name:'간식 숨김 장난감',     e:'🎮', url:'https://link.coupang.com/a/d78YtQ' },   // 13
-    { cat:'간식',    name:'믹스 트릿 간식',        e:'🍬', url:'https://link.coupang.com/a/d79jfX' },   // 14
-    { cat:'건강용품',name:'장 건강 유산균',        e:'🦠', url:'https://link.coupang.com/a/d79oeE' },   // 15
-  ],
-  안정형:[
-    { cat:'장난감',  name:'캣닢 장난감',           e:'🌿', url:'https://link.coupang.com/a/d79t9f' },   // 16
-    { cat:'간식',    name:'습식 간식',              e:'🥫', url:'https://link.coupang.com/a/d79CgY' },   // 17
-    { cat:'건강용품',name:'면역력 영양제',            e:'🌿', url:'https://link.coupang.com/a/d78icb' },   // 18
-  ],
-  지배형:[
-    { cat:'장난감',  name:'스크래처 장난감',      e:'🪵', url:'https://link.coupang.com/a/d8ceN0' },   // 19
-    { cat:'간식',    name:'닭안심 간식',            e:'🍖', url:'https://link.coupang.com/a/d79LPd' },   // 20
-    { cat:'건강용품',name:'관절 영양제',            e:'💊', url:'https://link.coupang.com/a/d78xYX' },   // 21
-  ],
-  경계형:[
-    { cat:'장난감',  name:'노즈워크 장난감',      e:'👃', url:'https://link.coupang.com/a/d79WGx' },   // 22
-    { cat:'간식',    name:'트릿 간식',              e:'🌟', url:'https://link.coupang.com/a/d79jfX' },   // 23
-    { cat:'건강용품',name:'스트레스 완화 영양제',  e:'🌸', url:'https://link.coupang.com/a/d8clwz' },   // 24
-  ],
-  유연형:[
-    { cat:'장난감',  name:'자동 움직임 장난감',   e:'🤖', url:'https://link.coupang.com/a/d794lj' },   // 25
-    { cat:'간식',    name:'참치 큐브 간식',        e:'🐠', url:'https://link.coupang.com/a/d8aaLg' },   // 26
-    { cat:'건강용품',name:'스트레스 완화 영양제',  e:'🌸', url:'https://link.coupang.com/a/d79WGx' },   // 27
-  ],
-  관찰형:[
-    { cat:'장난감',  name:'터널 장난감',           e:'🛷', url:'https://link.coupang.com/a/d77hxz' },   // 28
-    { cat:'간식',    name:'연어 큐브 간식',         e:'🍣', url:'https://link.coupang.com/a/d8adlH' },   // 29
-    { cat:'건강용품',name:'눈에 좋은 영양제',         e:'👁️', url:'https://link.coupang.com/a/d8ah87' },   // 30
-  ],
-};
 
 // ════════════════════════════════════════════════════════
 // STATE
@@ -936,28 +871,6 @@ function renderCompat() {
   });
 }
 
-function renderProducts() {
-  const list = PRODUCTS[ST.realType] || PRODUCTS['안정형'];
-  document.getElementById('pSub').textContent = `"${ST.realType}" 성향 맞춤 추천 아이템입니다.`;
-  document.getElementById('pPartners').style.display = 'block';
-  const con = document.getElementById('pContainer');
-  con.innerHTML = '';
-  list.forEach(p => {
-    const card = document.createElement('div');
-    card.className = 'pcard';
-    const imgDiv = document.createElement('div');
-    imgDiv.className = 'pimg';
-    imgDiv.textContent = p.e; // 이모지 고정
-    const info = document.createElement('div');
-    info.className = 'pinfo';
-    info.innerHTML = `<p class="pcat">${p.cat.toUpperCase()}</p>
-      <p class="pname">${p.name}</p>
-      <a class="cbtn" href="${p.url}" target="_blank" rel="noopener">🛒 쿠팡에서 보기</a>`;
-    card.appendChild(imgDiv);
-    card.appendChild(info);
-    con.appendChild(card);
-  });
-}
 
 // ════════════════════════════════════════════════════════
 // QUESTIONS
@@ -1016,7 +929,6 @@ function goToType() {
 // ════════════════════════════════════════════════════════
 function goTo(step) {
   if (step===5) renderCompat();
-  if (step===6) renderProducts();
   ST.step = step;
   updateStepBar();
   const map={1:'s1',2:'s2',3:'s3',4:'s4',5:'s5',6:'s6'};
@@ -1081,51 +993,8 @@ document.getElementById('fileInput').addEventListener('change', function(e) {
 // ════════════════════════════════════════════════════════
 // INIT
 // ════════════════════════════════════════════════════════
-// ════════════════════════════════════════════════════════
-// KAKAO SHARE
-// ════════════════════════════════════════════════════════
-window.addEventListener('DOMContentLoaded', function() {
-  if (window.Kakao && !Kakao.isInitialized()) {
-    Kakao.init('8a2bdd1890e7af8bbed099941e502617');
-  }
-});
-
-async function shareResult() {
-  const type = ST.realType || ST.photoType;
-  const d = type ? REAL_DATA[type] : null;
-  const liner = d ? d.liner : '사진 한 장으로 알아보는 고양이 기질 분석';
-
-  if (!window.Kakao || !Kakao.isInitialized()) {
-    alert('공유 기능을 불러오는 중입니다. 잠시 후 다시 시도해주세요.');
-    return;
-  }
-
-  Kakao.Share.sendDefault({
-    objectType: 'feed',
-    content: {
-      title: `🐱 우리 고양이는 ${type}!`,
-      description: liner,
-      imageUrl: 'https://sunnieflow.github.io/catfaceapp/icon-512.png',
-      link: {
-        mobileWebUrl: 'https://sunnieflow.github.io/catfaceapp/',
-        webUrl: 'https://sunnieflow.github.io/catfaceapp/',
-      },
-    },
-    buttons: [
-      {
-        title: '우리 고양이 관상 보기',
-        link: {
-          mobileWebUrl: 'https://sunnieflow.github.io/catfaceapp/',
-          webUrl: 'https://sunnieflow.github.io/catfaceapp/',
-        },
-      },
-    ],
-  });
-}
-
 initQuestions();
 updateStepBar();
 </script>
-<p style="text-align:center; font-size:12px; color:#888;">※ 일부 추천 항목은 외부 쇼핑몰로 연결될 수 있습니다.</p>
 </body>
 </html>
